@@ -1,7 +1,7 @@
 """Yakınımda menüsünün yerlerini Overture Maps verisinden çıkarır (https://overturemaps.org, tema: places).
-Kullanım: python3 yerler.py <ara klasör> [çıktı klasörü]     Gerekenler: pip install duckdb pyarrow fsspec aiohttp requests
+Kullanım: python3 yerler.py <ara klasör> <çıktı klasörü>     Gerekenler: pip install duckdb pyarrow fsspec aiohttp requests
 İlk çalışmada Türkiye'nin bütün yerlerini ara klasöre indirir (yaklaşık 115 MB), sonra *.bin dosyalarını ve
-surum.json'ı (veri tarihi, dosyaların boyu ve sha256'sı) yazar. Çıktı klasörü verilmezse uygulamanın içine (app/src/main/assets/places).
+surum.json'ı (veri tarihi, dosyaların boyu ve sha256'sı) yazar. Çıktı, coolmet/carapp-locations deposudur.
 
 Dosya: int hücre sayısı; her hücre için short enlem, short boylam (çeyrek derece), int başlangıç, int uzunluk; ardından hücrelerin
 gzip'li metni. Satır: enlem farkı \\t boylam farkı (1e-5 derece) \\t ad \\t adres \\t telefon."""
@@ -11,7 +11,7 @@ import duckdb
 import hashlib, json
 
 BASE = 'https://overturemaps-us-west-2.s3.amazonaws.com'
-OUT = os.path.join(os.path.dirname(__file__), '../../app/src/main/assets/places')
+OUT = sys.argv[2]
 CELL = 0.25
 
 
@@ -170,5 +170,4 @@ def main(work):
     with open(os.path.join(OUT, 'surum.json'), 'w') as file: json.dump({'format': 1, 'date': release[:10], 'files': files}, file, indent=1)
 
 
-if len(sys.argv) > 2: OUT = sys.argv[2]
 main(sys.argv[1])
