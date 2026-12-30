@@ -1,0 +1,136 @@
+{
+ "format": 1,
+ "date": "2026-12-16",
+ "files": {
+  "fuel": {
+   "size": 581656,
+   "sha256": "9c3b0cd854ae4753006e67d49642384c71dd085dc6aa83276a16c7286fd9316d",
+   "count": 12913
+  },
+  "hospital": {
+   "size": 161610,
+   "sha256": "54c03a205f1862477b669f0ca845d7225df398db762d2e4ba5d09daa3b328391",
+   "count": 3675
+  },
+  "police": {
+   "size": 116216,
+   "sha256": "ec779f2c447adcca2b4933a0ef76606180b401045d40eb3abaf46e0a4daeb816",
+   "count": 2122
+  },
+  "mosque": {
+   "size": 487394,
+   "sha256": "c0e89ec5e8e61e86d4ffb529eaadf854647d663fc23e92d031773fccd93351ad",
+   "count": 17288
+  },
+  "pharmacy": {
+   "size": 391156,
+   "sha256": "f5f156a34c84385404974719c81788f6ce9b5748ca33b7551b7e567e35e7090d",
+   "count": 10435
+  },
+  "hotel": {
+   "size": 866164,
+   "sha256": "81a5c6b69cee904dadb7694464a3d81ce129d29c0bdafaead24e9e09afc3a4fc",
+   "count": 26882
+  },
+  "bank": {
+   "size": 473365,
+   "sha256": "8cef20bc89442f8a293a5881a4fe21f6f5c7f09bfe903b2107c9db8ba776271d",
+   "count": 11686
+  },
+  "atm": {
+   "size": 783830,
+   "sha256": "3c53ab074f0176daac0e1e74e9087b5118ea283e009d50ba0de86af75140135e",
+   "count": 22986
+  },
+  "restaurant": {
+   "size": 3712167,
+   "sha256": "f513c62cbaf515d3c029c06031d70303b1cd82d52e35d4abe7ac388184cfb749",
+   "count": 119872
+  },
+  "kebab": {
+   "size": 416634,
+   "sha256": "efb0b834fb6d10b1c0781f81e44e6e69af506c28aa4c316abf865a13710214e0",
+   "count": 10459
+  },
+  "dessert": {
+   "size": 350040,
+   "sha256": "01bb66efb3ae0ef2fa2f88e36d4537d7298c4af1a2df9d1d23663d0e1d24aebc",
+   "count": 8746
+  },
+  "repair": {
+   "size": 885893,
+   "sha256": "c96c3633f3af5d946023bae75700be435f3570ad10862e36ecd5ed7dfad97c92",
+   "count": 24434
+  },
+  "tyres": {
+   "size": 231644,
+   "sha256": "9a521c8d0434b0e309092363987d95deb6b96c8a5db0a99bf60239deba6cb888",
+   "count": 4822
+  },
+  "school": {
+   "size": 1098660,
+   "sha256": "8fb884b248c59baac7f6b1de84267b87c418afded1509d8072157b388eb75a61",
+   "count": 31221
+  },
+  "university": {
+   "size": 45825,
+   "sha256": "7d01ee5509c47213a260a56d6df2f3916e8158df7465a118b480bc67ca92d2ff",
+   "count": 905
+  },
+  "gym": {
+   "size": 603857,
+   "sha256": "d513b8e598e831fb9dff95f98b6038e4d1968c4b12cc8f922798512b7e82667a",
+   "count": 15715
+  },
+  "pool": {
+   "size": 97665,
+   "sha256": "0502d91fd9750ae0fd166ad5441849041daec9f45fb3e372d9c2be3f41450fc9",
+   "count": 2297
+  },
+  "massage": {
+   "size": 103918,
+   "sha256": "6438342d166d12859a0c1ede81c3896faa080fbedb876025f368048900ad202e",
+   "count": 2170
+  },
+  "bim": {
+   "size": 34992,
+   "sha256": "f896f906b7b7ca3b8a38a809e2c6d77438d35e2f06341496f7062dc50736b5e2",
+   "count": 631
+  },
+  "a101": {
+   "size": 502460,
+   "sha256": "506171e1e8ceaa188b83d8be8fb52d3ba437c45870a1618f0b9b75c030b61fa3",
+   "count": 13446
+  },
+  "sok": {
+   "size": 450225,
+   "sha256": "d1628814c8405f9b9f5eddf8b9f3ac0b0bed2f3b77c55e4a41d83618dd3a6d8d",
+   "count": 11899
+  },
+  "migros": {
+   "size": 139973,
+   "sha256": "da65f52d5e1a8ccb06c21c151c534e7f881039170b8d50e841beb2c3eacdcb9e",
+   "count": 3348
+  },
+  "carrefour": {
+   "size": 69339,
+   "sha256": "6c0ad503b232a7514d0afa127f608f5ba0c8652a7774fabe2d7ac0263d207eec",
+   "count": 1342
+  },
+  "teknosa": {
+   "size": 20091,
+   "sha256": "c40a007317c88b94d425e6f3afe71acf46d1fc9a57d1677a3f269e203e74bf47",
+   "count": 265
+  },
+  "mediamarkt": {
+   "size": 9214,
+   "sha256": "a5330d3a585bd2549901590f404a891f080850dc391bc7d8aa96312abe119dd9",
+   "count": 123
+  },
+  "vatan": {
+   "size": 11498,
+   "sha256": "5e8060af9cd3712e28602ffc7bac8085997e9920d8fa1e6040a293b7569d166d",
+   "count": 133
+  }
+ }
+}
