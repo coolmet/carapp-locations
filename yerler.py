@@ -56,6 +56,9 @@ SHOPS = r'store|market|shopping|retail|grocery|supermarket'
 NOT_SHOP = r'iletisim|depo|\batm\b|lojistik|bolge mud|genel mud'
 
 
+TRANSIT_NOT = r'\bcafe|kafe|restoran|restaurant|lokanta|lezzet|kahve|cay |bufe|market|\batm\b|bank|otel|hotel|camii|insaat|emlak|dugun|tantuni|kofte|kebap|pide|cigkofte|doner|tekel'
+
+
 def chain(pattern):
     return lambda k, b, n, m: re.search(pattern, m or n) and re.search(SHOPS, k + b) and not re.search(NOT_SHOP, n + ' ' + m)
 
@@ -88,6 +91,33 @@ KINDS = {
     'pool': (lambda k, b, n, m: k == 'swimming_pool' and not re.search(r'temizl|kimyasal|insaat|yapi|bakim|malzeme|site|evleri|bolge|konut|residence|rezidans', n)
              or re.search(r'yuzme havuz|olimpik havuz|kapali havuz', n) and re.search(r'sport|pool|swim|gym|recrea', k + b), .5, 80),
     'massage': (lambda k, b, n, m: re.search(r'masaj|massage|\bspa\b', n) and re.search(r'spa|massage|wellness|beauty', k + b) and not re.search(r'ins\b|insaat|havuz|nail|tirnak', n), .55, 40),
+    'bus': (lambda k, b, n, m: re.search(r'otogar|otobus|terminal|durag|\bdurak\b|metrobus|bus station|peron', n) and re.search(r'bus_station|transport', k + b)
+            and not re.search(TRANSIT_NOT + r'|taksi|taxi|tramvay|antray|hastane|arastirma|tren|metro\b|\bgari?\b|domestic|international|havaliman|airport|dolum|konteyner|kargo|lojistik', n), .4, 60),
+    'rail': (lambda k, b, n, m: re.search(r'station|istasyon|\bgari?\b|\btren|tramvay|metro\b|marmaray|\bizban|\byht\b|durag', n)
+             and (k in ('train_station', 'metro_station', 'light_rail_and_subway_station') or k in ('travel_and_transportation', 'bus_station') and re.search(r'tramvay|marmaray|\bizban|metro istasyon|tren (istasyon|gar)|tren durag', n))
+             and not re.search(TRANSIT_NOT + r'|otobus|otogar|terminal|taksi|turizm|bus station|routiere|lojistik|ekspres', n), .4, 150),
+    'taxi': (lambda k, b, n, m: re.search(r'\btaksi(si)?\b|\btaxi\b', n) and k in ('taxi_service', 'travel_and_transportation', 'taxi_or_ride_share_service', '')
+             and not re.search(r'hotel|otel|taksici|plaka|devir|muhasebe|sigorta|cafe|camii', n), .4, 60),
+    'notary': (lambda k, b, n, m: re.search(r'noter|notary', n) and not re.search(r'yaninda|karsisi|cafe|kahve|bufe|kirtasiye|\batm\b|otopark|tercume|ceviri|birligi|arac satis', n)
+               and k in ('notary_public', 'government_office', 'legal_service', 'lawyer', 'professional_service', 'public_service', ''), .4, 40),
+    'dentist': (lambda k, b, n, m: (b == 'dental_clinic' or re.search(r'\bdis (hek|klin|pol|tabib)|dental|agiz ve dis|\bdent', n) and k in ('doctors_office', 'hospital', 'health_care', 'outpatient_care_facility', ''))
+                and not re.search(r'laborat|\blab\b|depo|malzeme|dis ticaret|cephe|implant sistem|protez lab|medikal', n), .5, 30),
+    'bakery': (lambda k, b, n, m: (k == 'bakery' or k in ('cafe', 'dessert_shop', 'patisserie_cake_shop', 'bagel_shop', 'shopping', '')) and re.search(
+        r'\bfirin|pasta(ne|ci|h)|patisser|unlu ?mam|borek|simit|ekmek|bakery|\bcake|kurabiye|pogaca', n) and not re.search(r'dekor|makin|makina|ekipman|malzeme|sanayi firin|toptan|firincilar od', n), .5, 40),
+    'bar': (lambda k, b, n, m: re.search(r'\bbar\b|\bpub\b|\bclub\b|\bkulup\b|\bdisco|disko|meyhane|birahane|taverna|turku ?evi|gece kulubu|night|beer|cocktail', n)
+            and b in ('bar', 'dance_club', 'nightlife_venue', 'lounge') and not re.search(r'spor|sport|fitness|gym|kahve|kirahat|tekel|juice|vitamin|nargile|beach|otomotiv|oto\b|car club|fan club|yelken|tenis|futbol|binicilik|cocuk', n), .5, 40),
+    'beauty': (lambda k, b, n, m: re.search(r'guzellik|beauty|estetik|epilasyon|lazer|cilt bakim|protez tirnak|\bnail|kirpik|\bbrow', n)
+               and k in ('beauty_salon', 'nail_salon', 'laser_hair_removal', 'spa', 'skin_care', 'personal_or_beauty_service', 'hair_salon', 'hair_removal')
+               and not re.search(r'erkek|berber|barber|malzeme|toptan|kurs|akademi', n), .5, 30),
+    'hair': (lambda k, b, n, m: re.search(r'kuafor|berber|barber|coiffeur|hair|\bsac\b', n) and k in ('hair_salon', 'barber', 'spa', 'beauty_salon', 'nail_salon', 'personal_or_beauty_service', 'hair_stylist')
+             and not re.search(r'\bpet\b|kopek|kedi|\boto\b|sac ekim|transplant|malzeme|toptan|protez sac|kurs|akademi', n), .5, 30),
+    'florist': (lambda k, b, n, m: (k == 'florist' or re.search(r'cicek|florist|flower|orkide', n) and k in ('flowers_and_gifts_store', 'party_and_event_planning', 'nursery_and_gardening_store', 'shopping', ''))
+                and not re.search(r'cicek (sokak|mah|apart|sitesi|pasaj|bufe|lokanta|market)|yapay|toptan|kres|anaokul', n), .5, 40),
+    'mall': (lambda k, b, n, m: k in ('shopping_mall', 'outlet_store') and re.search(r'\bavm\b|alisveris (ve \w+ )?merkez|(?<!s)mall\b|outlet|\bforum\b|shopping (center|centre|mall)|\bpark ?avm', n)
+             and not re.search(CASH + r'|market|gross|giyim|mobilya|hali\b|tekstil|ucuz|zuccac|gida|ceyiz|yapi|insaat|makina|makine|bahce|hirdavat|spot|toki|sarkuteri|manav|kasap|gratis|\bcafe|kahve|coffee|magaza|elektron|telefon|kundura|ayakkabi|\btl\b|1 milyon|milyoncu|petshop|oyuncak|kirtasiye', n), .6, 250),
+    'tour': (lambda k, b, n, m: re.search(r'muze|museum|\bkale(si)?\b|castle|antik|ancient|harabe|oren ?yer|hoyu[kg]|saray[ıi]?\b|(topkapi|dolmabahce|beylerbeyi|ciragan|yildiz|kucuksu).*palace|\bkulesi|(galata|maiden.?s|clock) tower|kervansaray|turbe|\bhani\b|anit|kaya mezar|\bmagara|selale|kanyon|\bkoprusu|sarnic|bedesten|kapali ?carsi|yeralti sehri|tarihi|manastir|\bkilise|church|medrese|\bhamami\b|unesco', n)
+             and (b in ('historic_site', 'museum', 'monument', 'castle') or k in ('tourist_attraction', 'national_park', 'waterfall', 'cave', 'landmark_and_historical_building'))
+             and not re.search(r'apart|sitesi|\bsite\b|insaat|konut|evleri|residence|rezidans|mahalle|\bmah\b|caddesi|sokak|sokag|kafe|cafe|restoran|restaurant|lokanta|kofte|doner|kebap|pide|borek|otel|hotel|emlak|dugun|market|okul|lise|anitli|\bkoyu\b|belediye|mudurlug|konagi ?cafe|nakliyat|turizm|\bplaza|teras|hastane|kuyumcu|petrol|bufe|kahve|dernek|dernegi|otopark|kuafor|berber|servis|durag|tekstil|kasap|simit|firin|pastane|\boto\b|manzara|esnaf|toki', n), .4, 150),
     'bim': (chain(r'^bim\b(?! ?kod)'), .45, 40),
     'a101': (chain(r'\ba ?-?101\b'), .5, 40),
     'sok': (chain(r'^sok\b'), .5, 40),

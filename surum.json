@@ -92,6 +92,66 @@
    "sha256": "6438342d166d12859a0c1ede81c3896faa080fbedb876025f368048900ad202e",
    "count": 2170
   },
+  "bus": {
+   "size": 106666,
+   "sha256": "c53f87c79a05083d9e599f3a2ad35b02999d18cf24b857854e0c4088b12b0010",
+   "count": 2779
+  },
+  "rail": {
+   "size": 39497,
+   "sha256": "d2757dae7c977f39ca237eba3fee9d2c16f3d84a0233ff219212a01b161bd622",
+   "count": 984
+  },
+  "taxi": {
+   "size": 111214,
+   "sha256": "79d5559ab440b4fc5ff06a36891e24243760dec9dcd766753a2e92ad1e1832de",
+   "count": 2460
+  },
+  "notary": {
+   "size": 75662,
+   "sha256": "568e6f4bee68202f4318ac6e75bab8fceae3213d65787a239d31063c65446ba8",
+   "count": 1324
+  },
+  "dentist": {
+   "size": 431452,
+   "sha256": "dcafaab0bebca37ca4a398938e591db577201202b5336bdb81140cd46203d6ac",
+   "count": 10386
+  },
+  "bakery": {
+   "size": 627185,
+   "sha256": "d799debed7e7f3ba99a0cd01dbe47f8a42301765f45ebc14a0ed4f5101e249c4",
+   "count": 18079
+  },
+  "bar": {
+   "size": 235670,
+   "sha256": "11c1c19c60b9078de59a4c1e0820b2c92a9cbc18fae4b61d47bdf623640e8140",
+   "count": 6897
+  },
+  "beauty": {
+   "size": 605976,
+   "sha256": "ab168455a4699930089b119e240b3be698347d4af4dbd6d33d19f64081946ef5",
+   "count": 15263
+  },
+  "hair": {
+   "size": 1234838,
+   "sha256": "1acdf9303b222589ea0842a13f0470594b792b60ef2b831007b489f459b7dd31",
+   "count": 37881
+  },
+  "florist": {
+   "size": 255466,
+   "sha256": "a5341e528afc73847dbe619a91246de22a1ba7d4a60b28b04265fcddcbab90f9",
+   "count": 5711
+  },
+  "mall": {
+   "size": 92524,
+   "sha256": "cde263fdcc63262d69b5f8e2159d2de203c9b49a314e9558f5a661bd83aa5f70",
+   "count": 1942
+  },
+  "tour": {
+   "size": 161295,
+   "sha256": "3bec13d8c2bcbfd82124eb603480f4cb38cc84bc90b657b8a100c16f4fb20774",
+   "count": 4067
+  },
   "bim": {
    "size": 34992,
    "sha256": "f896f906b7b7ca3b8a38a809e2c6d77438d35e2f06341496f7062dc50736b5e2",

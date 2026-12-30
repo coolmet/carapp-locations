@@ -1,6 +1,6 @@
 # CarApp yer verisi
 
-CarApp'in "Yakınımda" menüsü için Türkiye'deki yerler: 26 tür, yaklaşık 360 bin kayıt. Uygulama bu depodaki `surum.json`'a bakar ve yalnız
+CarApp'in "Yakınımda" menüsü için Türkiye'deki yerler: 38 tür, yaklaşık 470 bin kayıt. Uygulama bu depodaki `surum.json`'a bakar ve yalnız
 değişen dosyaları indirir.
 
 - `surum.json`: veri tarihi, dosyaların boyu ve sha256'sı
