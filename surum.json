@@ -191,6 +191,11 @@
    "size": 11498,
    "sha256": "5e8060af9cd3712e28602ffc7bac8085997e9920d8fa1e6040a293b7569d166d",
    "count": 133
+  },
+  "roads": {
+   "size": 3344135,
+   "sha256": "e0debf18a3ecaf9a94ca5a7f2770c87592a633a5fce3346dc98c3f18ff1ffff2",
+   "count": 233828
   }
  }
 }
