@@ -10,13 +10,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+        with: { ref: main } # sırada beklerken gelen değişiklikler de alınsın
+      - uses: actions/setup-python@v6
         with: { python-version: '3.12' }
       - run: pip install duckdb pyarrow fsspec aiohttp requests
       - run: python yerler.py /tmp/ara .
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Kaynak aynıysa dosyalar yalnız sıkıştırma farkıyla değişir; telefonlar boşuna yeniden indirmesin
+          ozet() { python -c "import json,sys;d=json.load(sys.stdin);print(d['date'],sorted((k,v['count']) for k,v in d['files'].items()))"; }
+          if [ "$(ozet < surum.json)" = "$(git show HEAD:surum.json | ozet)" ]; then echo "Yeni veri yok"; exit 0; fi
           git add -- *.bin surum.json
           git diff --cached --quiet || { git commit -m "veri: $(python -c "import json;print(json.load(open('surum.json'))['date'])")"; git push; }
